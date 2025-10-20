@@ -1,0 +1,6 @@
+/target
+/debug
+**/*.rs.bk
+*.pdb
+**/mutants.out*/
+src/win64/entities

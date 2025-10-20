@@ -1,0 +1,50 @@
+[package]
+name = "sentinel"
+version = "0.1.0"
+edition = "2024"
+description = "A service for securely locking and unlocking files with password protection for administrative access."
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.61", features = ["Win32_Foundation",
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Pipes",
+    "Win32_System_Threading",
+    "Win32_System_Diagnostics",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_IO",
+    "Win32_Security_Authorization",
+    "Win32_System_SystemServices",
+    "Win32_System_Memory"] }
+windows-core = "0.61.2"
+windows-service = "0.8.0"
+[dependencies]
+sentinel_common = { path = "sentinel_common" }
+tracing = "0.1.41"
+thiserror = "2.0.16"
+ctrlc = "3.4.7"
+clap = { version = "4.5.46", features = ["derive"] }
+tracing-subscriber = { version = "0.3.20", features = ["env-filter"] }
+serde_json = "1.0.143"
+serde = { version = "1.0.219", features = ["derive"] }
+tokio = { version = "1", features = ["net", "macros", "rt-multi-thread", "io-util", "sync"] }
+sea-orm = { version = "1.0", features = ["sqlx-sqlite", "runtime-tokio-rustls"] }
+argon2 = {version =  "0.5.3" , features = ["std"]}
+rand_core = { version = "0.9.3"}
+migration = { path = "migration"}
+
+[build-dependencies]
+winres = "0.1.12"
+
+[dev-dependencies]
+rstest = "0.26.1"
+uuid = { version = "1.18.1", features = ["v4"] }
+
+[features]
+default = []
+test_helpers = []
+
+[[test]]
+name = "service_test"
+harness = true
+required-features = ["test_helpers"]

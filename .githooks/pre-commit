@@ -1,0 +1,20 @@
+#!/bin/sh
+# Pre-commit hook to check Rust formatting
+
+# Check if there are any Rust files staged
+STAGED_FILES=$(git diff --cached --name-only --diff-filter=ACM | grep '\.rs$')
+if [ -z "$STAGED_FILES" ]; then
+    exit 0
+fi
+
+# Run rustfmt in check mode
+echo "Checking Rust formatting..."
+cargo fmt -- --check
+
+FMT_RESULT=$?
+if [ $FMT_RESULT -ne 0 ]; then
+    echo "ERROR: Some files are not properly formatted. Please run 'cargo fmt'."
+    exit 1
+fi
+
+exit 0
